@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cody Locklear — Portfolio & Services</title>
+  <meta name="description" content="Cody Locklear — designer, developer, and problem-solver. View work, services, and get in touch." />
+  <meta name="theme-color" content="#0f172a" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Cody Locklear — Portfolio & Services" />
+  <meta property="og:description" content="Design, development, and strategy to ship great products." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://codylocklear.com/" />
+  <meta property="og:image" content="https://codylocklear.com/og-image.jpg" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cody Locklear — Portfolio & Services" />
+  <meta name="twitter:description" content="Design, development, and strategy to ship great products." />
+  <meta name="twitter:image" content="https://codylocklear.com/og-image.jpg" />
+
+  <!-- Favicon (replace with your files) -->
+  <link rel="icon" href="/favicon.ico" />
+
+  <!-- Fonts (system stack for speed) -->
+  <style>
+    :root{
+      --bg:#0b1220;      /* deep slate */
+      --panel:#0f172a;   /* slightly lighter */
+      --text:#e5e7eb;    /* light gray */
+      --muted:#94a3b8;   /* slate-400 */
+      --brand:#22d3ee;   /* cyan accent */
+      --brand-2:#a78bfa; /* violet accent */
+      --card:#111827;    /* card bg */
+      --ring:#334155;    /* focus ring */
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      --max: 1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1000px 600px at 10% -10%, rgba(34,211,238,.08), transparent 60%),
+                  radial-gradient(900px 500px at 90% -20%, rgba(167,139,250,.10), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+      line-height:1.6;
+    }
+    a{color:var(--brand);text-decoration:none}
+    a:hover{opacity:.9}
+    .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter:saturate(140%) blur(8px);
+      background: color-mix(in srgb, var(--panel) 85%, transparent);
+      border-bottom:1px solid #1f2937;
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.2px}
+    .logo{
+      width:36px;height:36px;border-radius:10px;
+      background: linear-gradient(135deg,var(--brand),var(--brand-2));
+      box-shadow: 0 6px 20px rgba(34,211,238,.35), inset 0 1px 0 rgba(255,255,255,.15);
+    }
+    .nav a{color:var(--text)}
+    .menu{display:flex;gap:20px;align-items:center}
+    .ghost{padding:8px 14px;border:1px solid #263244;border-radius:999px;color:var(--text)}
+    .cta{
+      padding:10px 16px;border-radius:999px;
+      background:linear-gradient(135deg,var(--brand),var(--brand-2));
+      color:#0b1220;font-weight:700;box-shadow:var(--shadow)
+    }
+    .mobile-btn{display:none;background:none;border:0;color:var(--text);font-size:26px}
+    @media (max-width:860px){
+      .menu{display:none}
+      .mobile-btn{display:block}
+      .mobile-open .menu{
+        display:flex;flex-direction:column;gap:10px;
+        position: absolute; left:20px; right:20px; top:64px;
+        background: var(--panel); border:1px solid #1f2937; border-radius:14px;
+        padding:14px;
+      }
+    }
+    /* Hero */
+    .hero{padding:90px 0 40px}
+    .hero-grid{display:grid;grid-template-columns:1.3fr .9fr;gap:40px;align-items:center}
+    @media (max-width:960px){.hero-grid{grid-template-columns:1fr}}
+    .tag{display:inline-flex;gap:8px;align-items:center;border:1px solid #1f2937;border-radius:999px;padding:6px 10px;color:var(--muted);background:#0d1526}
+    .title{font-size:clamp(32px,6vw,56px);line-height:1.1;margin:14px 0 10px;font-weight:900;letter-spacing:.2px}
+    .subtitle{color:var(--muted);font-size:clamp(16px,2.3vw,20px)}
+    .hero-cta{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+    .card{
+      background: linear-gradient(180deg, #0f172a, #0e1324);
+      border:1px solid #1f2937;border-radius:var(--radius);padding:22px; box-shadow:var(--shadow)
+    }
+    .stat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:16px}
+    .stat div{background:#0c1323;border:1px solid #1f2937;border-radius:14px;padding:14px;text-align:center}
+    .stat b{display:block;font-size:22px}
+    /* Sections */
+    section{padding:64px 0}
+    h2{font-size:28px;margin:0 0 16px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    @media (max-width:960px){.grid-3{grid-template-columns:1fr}}
+    .service{display:flex;gap:12px}
+    .ico{width:42px;height:42px;border-radius:10px;background:#0c1323;border:1px solid #1f2937;display:grid;place-items:center;font-size:20px}
+    .portfolio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    @media (max-width:960px){.portfolio{grid-template-columns:1fr 1fr}}
+    @media (max-width:640px){.portfolio{grid-template-columns:1fr}}
+    .shot{
+      aspect-ratio: 4/3; border-radius:16px; overflow:hidden; position:relative;
+      border:1px solid #1f2937; background:#0c1323
+    }
+    .shot img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.1) contrast(1.02)}
+    .shot .cap{
+      position:absolute;inset:auto 10px 10px 10px;background:rgba(11,18,32,.75);
+      border:1px solid #1f2937;border-radius:10px;padding:8px 10px;font-size:14px
+    }
+    /* Testimonials */
+    .marquee{
+      display:flex;gap:16px;overflow:auto;padding-bottom:4px;scroll-snap-type:x mandatory
+    }
+    .quote{min-width:320px;scroll-snap-align:start}
+    /* Contact */
+    form{display:grid;gap:12px}
+    input, textarea{
+      width:100%; padding:12px 14px; background:#0c1323; color:var(--text);
+      border:1px solid #1f2937; border-radius:12px; outline: none;
+    }
+    input:focus, textarea:focus{box-shadow:0 0 0 4px rgba(34,211,238,.15); border-color: var(--ring)}
+    .footer{
+      border-top:1px solid #1f2937; padding:22px 0; color:var(--muted); font-size:14px
+    }
+    /* Utility */
+    .row{display:flex;gap:10px;flex-wrap:wrap}
+    .pill{padding:6px 10px;border:1px solid #1f2937;border-radius:999px;color:var(--muted)}
+    .center{text-align:center}
+    .hide{display:none}
+  </style>
+
+  <!-- JSON-LD (edit details) -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Person",
+    "name":"Cody Locklear",
+    "url":"https://codylocklear.com",
+    "jobTitle":"Designer & Developer",
+    "sameAs": [
+      "https://www.linkedin.com/in/your-handle",
+      "https://github.com/your-handle",
+      "https://x.com/your-handle"
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Cody Locklear home">
+        <span class="logo" aria-hidden="true"></span>
+        <span>Cody&nbsp;Locklear</span>
+      </a>
+      <button class="mobile-btn" aria-label="Open Menu" id="menuBtn">☰</button>
+      <nav class="menu" id="menu">
+        <a class="ghost" href="#work">Work</a>
+        <a class="ghost" href="#services">Services</a>
+        <a class="ghost" href="#about">About</a>
+        <a class="ghost" href="#contact">Contact</a>
+        <a class="cta" href="mailto:hello@codylocklear.com">Hire me</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="top" class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <div class="tag">👋 Available for select projects</div>
+        <h1 class="title">I design and build fast, beautiful web experiences that convert.</h1>
+        <p class="subtitle">I help brands launch, grow, and iterate—through clean design, modern code, and clear strategy.</p>
+        <div class="hero-cta">
+          <a class="cta" href="#contact">Start a project</a>
+          <a class="ghost" href="#work">See my work</a>
+        </div>
+        <div class="stat">
+          <div><b>50+</b><span>Projects shipped</span></div>
+          <div><b>~95%</b><span>Client retention</span></div>
+          <div><b>1–3 wks</b><span>Typical delivery</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2 style="margin-top:0">Capabilities</h2>
+        <div class="row">
+          <div class="pill">Brand & UI</div>
+          <div class="pill">Webflow</div>
+          <div class="pill">React</div>
+          <div class="pill">SEO</div>
+          <div class="pill">Landing Pages</div>
+          <div class="pill">eCommerce</div>
+          <div class="pill">Content Systems</div>
+        </div>
+        <p style="color:var(--muted);margin-top:10px">
+          Outcome-focused. I blend design and engineering to ship fast, accessible, and measurable experiences.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Work -->
+  <section id="work" class="wrap">
+    <h2>Selected Work</h2>
+    <p class="subtitle">A few snapshots. Ask for the full deck.</p>
+    <div class="portfolio">
+      <!-- Replace images with your own -->
+      <a class="shot" href="#" aria-label="Project Alpha">
+        <img src="https://images.unsplash.com/photo-1529101091764-c3526daf38fe?q=80&w=1400&auto=format&fit=crop" alt="Marketing website preview" />
+        <span class="cap">Project Alpha — Marketing Site</span>
+      </a>
+      <a class="shot" href="#" aria-label="SaaS Dashboard">
+        <img src="https://images.unsplash.com/photo-1551281044-8a6b5be0dbbc?q=80&w=1400&auto=format&fit=crop" alt="SaaS dashboard UI" />
+        <span class="cap">Nimbus — SaaS Dashboard</span>
+      </a>
+      <a class="shot" href="#" aria-label="eCommerce Redesign">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1400&auto=format&fit=crop" alt="eCommerce product grid" />
+        <span class="cap">Oak & Iron — eCommerce</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="wrap">
+    <h2>Services</h2>
+    <div class="grid-3">
+      <div class="card service">
+        <div class="ico">🎯</div>
+        <div>
+          <h3 style="margin:0">Conversion Pages</h3>
+          <p class="subtitle">Landing pages that load fast, look great, and turn traffic into revenue.</p>
+        </div>
+      </div>
+      <div class="card service">
+        <div class="ico">🛠️</div>
+        <div>
+          <h3 style="margin:0">Design + Build</h3>
+          <p class="subtitle">From wireframe to launch—Webflow or React, tailored to your stack.</p>
+        </div>
+      </div>
+      <div class="card service">
+        <div class="ico">📈</div>
+        <div>
+          <h3 style="margin:0">Site Audits & SEO</h3>
+          <p class="subtitle">Speed, accessibility, and structure fixes that move your rankings.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="wrap">
+    <h2>About</h2>
+    <div class="grid-3" style="grid-template-columns:1.2fr 1fr 1fr">
+      <div class="card">
+        <p>Hi, I’m Cody. I partner with founders and teams to design, build, and iterate on products and marketing sites. I care about clarity, speed, and results.</p>
+        <p>When we work together, you get direct communication, sprint-based delivery, and measurable outcomes.</p>
+        <div class="row">
+          <span class="pill">🇺🇸 North Carolina</span>
+          <span class="pill">Remote friendly</span>
+          <span class="pill">Sprint-based</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Toolbox</h3>
+        <ul style="margin:0;padding-left:18px;color:var(--muted)">
+          <li>Figma, Adobe CC</li>
+          <li>Webflow, React, Next.js</li>
+          <li>Node, Stripe, CMS</li>
+          <li>Analytics & SEO</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Highlights</h3>
+        <ul style="margin:0;padding-left:18px;color:var(--muted)">
+          <li>Reduced bounce rate by 38% for DTC brand</li>
+          <li>+120% signups after pricing page revamp</li>
+          <li>Shipped 20+ Webflow sites in 12 months</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="wrap">
+    <h2>What clients say</h2>
+    <div class="marquee">
+      <div class="card quote">
+        “Cody turned our rough brief into a polished launch in two weeks. Traffic converts now.”
+        <div class="subtitle" style="margin-top:8px">— Jenna C., PM at SaaS Co</div>
+      </div>
+      <div class="card quote">
+        “Speed + taste. We’ll keep coming back.”
+        <div class="subtitle" style="margin-top:8px">— Rashad L., Founder</div>
+      </div>
+      <div class="card quote">
+        “Audit findings were gold. PageSpeed 98 and signups up 2×.”
+        <div class="subtitle" style="margin-top:8px">— Maria P., Growth Lead</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="wrap">
+    <h2>Let’s work</h2>
+    <p class="subtitle">Tell me about your project. I’ll reply within 24 hours.</p>
+    <div class="grid-3" style="grid-template-columns:1.2fr .8fr 1fr">
+      <div class="card">
+        <!-- Replace action with your form endpoint or use mailto as a quick fallback -->
+        <form id="contactForm" action="https://formspree.io/f/your-id" method="POST">
+          <input type="hidden" name="_subject" value="New inquiry from codylocklear.com" />
+          <label>
+            <span class="hide">Name</span>
+            <input required name="name" placeholder="Your name" />
+          </label>
+          <label>
+            <span class="hide">Email</span>
+            <input required type="email" name="email" placeholder="you@example.com" />
+          </label>
+          <label>
+            <span class="hide">Budget</span>
+            <input name="budget" placeholder="Budget (e.g., $5k–$10k)" />
+          </label>
+          <label>
+            <span class="hide">Message</span>
+            <textarea required name="message" rows="5" placeholder="What are you building? Goals, timeline, links…"></textarea>
+          </label>
+          <button class="cta" type="submit">Send message</button>
+          <div id="formMsg" class="subtitle" style="margin-top:8px"></div>
+        </form>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Book a Call</h3>
+        <p class="subtitle">Prefer to chat live?</p>
+        <a class="ghost" href="https://cal.com/your-handle/intro" target="_blank" rel="noopener">Schedule 20-min intro →</a>
+        <div style="height:12px"></div>
+        <h3>Direct</h3>
+        <p class="subtitle">
+          <a href="mailto:hello@codylocklear.com">hello@codylocklear.com</a><br/>
+          <a href="https://x.com/your-handle" target="_blank" rel="noopener">@your-handle on X</a>
+        </p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Quick Facts</h3>
+        <ul style="margin:0;padding-left:18px;color:var(--muted)">
+          <li>Timeline: 1–3 weeks</li>
+          <li>Engagements: Fixed-fee or sprint</li>
+          <li>Availability: Limited monthly slots</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="wrap row" style="justify-content:space-between;align-items:center">
+      <div>© <span id="year"></span> Cody Locklear. All rights reserved.</div>
+      <div class="row">
+        <a class="ghost" href="#top">Back to top ↑</a>
+        <a class="ghost" href="/privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const header = document.querySelector('header');
+    menuBtn?.addEventListener('click', ()=> {
+      document.body.classList.toggle('mobile-open');
+      menuBtn.setAttribute('aria-expanded', String(document.body.classList.contains('mobile-open')));
+    });
+
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Optional: intercept form to show friendly message while using static hosts.
+    const form = document.getElementById('contactForm');
+    const msg = document.getElementById('formMsg');
+    if(form){
+      form.addEventListener('submit', async (e)=>{
+        // If you haven’t set a real endpoint, use mailto fallback:
+        const action = form.getAttribute('action');
+        if (!action || action.includes('your-id')) {
+          e.preventDefault();
+          const name = form.name.value || 'there';
+          window.location.href = `mailto:hello@codylocklear.com?subject=Project inquiry from ${encodeURIComponent(name)}&body=${encodeURIComponent(form.message.value || '')}`;
+          msg.textContent = "Opening your email app…";
+          return;
+        }
+        // Otherwise allow normal POST and show quick feedback
+        msg.textContent = "Sending…";
+        try {
+          const data = new FormData(form);
+          const res = await fetch(action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' }});
+          if(res.ok){ msg.textContent = "Thanks! I’ll reply shortly."; form.reset(); }
+          else { msg.textContent = "Hmm, something went wrong. Try email instead."; }
+        } catch {
+          msg.textContent = "Network error. Please email me directly.";
+        }
+      });
+    }
+
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+      });
+    });
+  </script>
+</body>
+</html>
